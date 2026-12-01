@@ -2,7 +2,7 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
-## [1.0.0] - Unreleased
+## [1.0.0-rc.1] - 2026-12-01
 
 Rewritten in TypeScript. The import, props, defaults and ref methods of 0.0.20 are kept. [What behaves differently](https://anhtuank7c.github.io/react-native-search-box/guides/migration/).
 
