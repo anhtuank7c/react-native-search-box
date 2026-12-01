@@ -1,6 +1,6 @@
 {
   "name": "react-native-search-box",
-  "version": "1.0.0-rc.1",
+  "version": "1.0.0",
   "description": "An animated, iOS-style search bar for React Native. No dependencies, no native code. iOS, Android and web, written in TypeScript.",
   "homepage": "https://anhtuank7c.github.io/react-native-search-box/",
   "bugs": {
