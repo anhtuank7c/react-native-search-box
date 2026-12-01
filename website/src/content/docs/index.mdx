@@ -1,0 +1,42 @@
+---
+title: Search Box
+description: An animated, iOS-style search bar for React Native. Live demos, copyable code.
+template: splash
+hero:
+  tagline: An animated, iOS-style search bar for React Native. No dependencies, no native code. Every demo on this site runs live, next to its full source.
+  actions:
+    - text: Get started
+      link: /react-native-search-box/getting-started/
+      icon: right-arrow
+    - text: Browse examples
+      link: /react-native-search-box/examples/
+      variant: secondary
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+import Demo from '~/components/Demo.astro';
+
+<Demo demo="playground">
+
+## What you see is what you get
+
+The phone runs the real component. Change an option and copy the JSX from the dark panel.
+
+```bash
+npm install react-native-search-box
+```
+
+```tsx
+import Search from 'react-native-search-box';
+
+<Search onSearch={(text) => find(text)} />;
+```
+
+</Demo>
+
+<CardGrid>
+  <Card title="No dependencies">Plain JavaScript. Works in Expo Go and needs no linking.</Card>
+  <Card title="Typed">Written in TypeScript. Types ship with the package.</Card>
+  <Card title="Search as you type">`searchDelay` runs the search when typing stops.</Card>
+  <Card title="Compatible">The props and methods of 0.0.20 still work.</Card>
+</CardGrid>

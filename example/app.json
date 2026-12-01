@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "Search Box",
+    "slug": "search-box",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "searchbox",
+    "userInterfaceStyle": "light",
+    "ios": { "supportsTablet": true, "bundleIdentifier": "dev.example.searchbox" },
+    "android": { "package": "dev.example.searchbox", "softwareKeyboardLayoutMode": "pan" },
+    "web": { "bundler": "metro" }
+  }
+}

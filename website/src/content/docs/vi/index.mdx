@@ -1,0 +1,42 @@
+---
+title: Search Box
+description: Thanh tìm kiếm kiểu iOS có animation cho React Native. Demo chạy thật, code chép được ngay.
+template: splash
+hero:
+  tagline: Thanh tìm kiếm kiểu iOS có animation cho React Native. Không dependency, không code native. Mọi demo trên trang đều chạy thật, kèm toàn bộ source.
+  actions:
+    - text: Bắt đầu
+      link: /react-native-search-box/vi/getting-started/
+      icon: right-arrow
+    - text: Xem ví dụ
+      link: /react-native-search-box/vi/examples/
+      variant: secondary
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+import Demo from '~/components/Demo.astro';
+
+<Demo demo="playground">
+
+## Thấy gì, được nấy
+
+Điện thoại đang chạy component thật. Đổi tuỳ chọn rồi chép JSX trong khung tối.
+
+```bash
+npm install react-native-search-box
+```
+
+```tsx
+import Search from 'react-native-search-box';
+
+<Search onSearch={(text) => find(text)} />;
+```
+
+</Demo>
+
+<CardGrid>
+  <Card title="Không dependency">Thuần JavaScript. Chạy trong Expo Go, không cần link.</Card>
+  <Card title="Có kiểu">Viết bằng TypeScript, kiểu đi kèm package.</Card>
+  <Card title="Gõ là tìm">`searchDelay` tự tìm khi ngừng gõ.</Card>
+  <Card title="Tương thích">Prop và method của 0.0.20 vẫn dùng được.</Card>
+</CardGrid>

@@ -1,0 +1,34 @@
+---
+title: Getting started
+description: Install the search box and use it.
+---
+
+import Demo from '~/components/Demo.astro';
+import Source from '~/components/Source.astro';
+
+```bash
+npm install react-native-search-box
+```
+
+Nothing to link, no provider. React 16.8 and React Native 0.60 or later. It is tested with React 19 on React Native Web and on Android (React Native 0.88, New Architecture); see [Migration](/react-native-search-box/guides/migration/) for what changed since 0.0.20.
+
+## First box
+
+<Demo demo="basic">
+
+1. Render `<Search />` at the top of the screen.
+2. Keep the query in state with `onChangeText`.
+3. Reset it in `onDelete` and `onCancel`, or pass [`value`](/react-native-search-box/reference/props/#value).
+
+</Demo>
+
+<Source files={["example/demos/basic.tsx"]} />
+
+## Run the demos on a device
+
+```bash
+git clone https://github.com/anhtuank7c/react-native-search-box
+cd react-native-search-box
+npm install
+npm run example
+```
