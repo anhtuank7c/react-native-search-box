@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "outDir": "lib",
+    "rootDir": "src",
+    "declaration": true,
+    "target": "es2017",
+    "module": "commonjs"
+  },
+  "exclude": ["src/__tests__"]
+}

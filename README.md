@@ -1,267 +1,110 @@
-## React Native Search Box
-- A simple search box with animation, inspired from ios search bar.
-- Lightweight, fast, flexible, customizable.
-- Support both iOS/Android devices
-- Support vertical, horizontal layout
-- Shadow invisible by default
+# react-native-search-box
 
-## Install
+**English** | [Tiếng Việt](https://github.com/anhtuank7c/react-native-search-box/blob/master/README.vi.md)
+
+An animated, iOS-style search bar for React Native. No dependencies, no native code. iOS, Android and web, with TypeScript types.
+
+**[Documentation with live demos and copyable code →](https://anhtuank7c.github.io/react-native-search-box/)**
+
+<table>
+  <tr>
+    <td align="center"><a href="https://anhtuank7c.github.io/react-native-search-box/examples/basic/"><img src="https://raw.githubusercontent.com/anhtuank7c/react-native-search-box/master/docs/demo/basic.png" width="250" alt="Filter a list"><br><b>Filter a list</b></a></td>
+    <td align="center"><a href="https://anhtuank7c.github.io/react-native-search-box/examples/live-search/"><img src="https://raw.githubusercontent.com/anhtuank7c/react-native-search-box/master/docs/demo/live-search.png" width="250" alt="Live search"><br><b>Live search</b></a></td>
+    <td align="center"><a href="https://anhtuank7c.github.io/react-native-search-box/examples/contacts/"><img src="https://raw.githubusercontent.com/anhtuank7c/react-native-search-box/master/docs/demo/contacts.png" width="250" alt="Contacts"><br><b>Contacts</b></a></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://anhtuank7c.github.io/react-native-search-box/examples/recent/"><img src="https://raw.githubusercontent.com/anhtuank7c/react-native-search-box/master/docs/demo/recent.png" width="250" alt="Recent searches"><br><b>Recent searches</b></a></td>
+    <td align="center"><a href="https://anhtuank7c.github.io/react-native-search-box/examples/header/"><img src="https://raw.githubusercontent.com/anhtuank7c/react-native-search-box/master/docs/demo/header.png" width="250" alt="In a header"><br><b>In a header</b></a></td>
+    <td align="center"><a href="https://anhtuank7c.github.io/react-native-search-box/examples/themed/"><img src="https://raw.githubusercontent.com/anhtuank7c/react-native-search-box/master/docs/demo/themed.png" width="250" alt="Themed"><br><b>Themed</b></a></td>
+  </tr>
+</table>
+
+Also: [playground](https://anhtuank7c.github.io/react-native-search-box/examples/playground/), [hide on scroll](https://anhtuank7c.github.io/react-native-search-box/examples/hide-on-scroll/), [minimal](https://anhtuank7c.github.io/react-native-search-box/examples/minimal/), [right to left](https://anhtuank7c.github.io/react-native-search-box/examples/rtl/).
+
+## Installation
+
+```bash
+npm install react-native-search-box
 ```
-npm install --save react-native-search-box
 
-or
-
-yarn add react-native-search-box
-```
-
-## Demo
-
-| Platform | Android | iOS |
-|:--------:|:-------:|:---:|
-| Demo | ![Android](https://media.giphy.com/media/3oKIPja49woFsDBuPC/giphy.gif) | ![iOS](https://media.giphy.com/media/3oKIPvb7oymPsobWI8/giphy.gif) |
-
-## Example code
-
-[Example](https://github.com/agiletechvn/react-native-atoz-listview/blob/master/example/src/screens/Contacts/Home.js#L162)
+Works in Expo Go, needs no linking. React 16.8 and React Native 0.60 or later.
 
 ## Usage
 
-```javascript
-import React, { PureComponent } from 'react';
-import { TouchableHightLight, Text, View } from 'react-native';
-import AtoZListView from 'react-native-atoz-listview';
+```tsx
+import { useState } from 'react';
+import { FlatList, Text, View } from 'react-native';
 import Search from 'react-native-search-box';
 
-const rowHeight = 40;
+const cities = ['Berlin', 'Hà Nội', 'Paris', 'Tokyo'];
 
-class MyScene extends PureComponent {
+export default function App() {
+  const [query, setQuery] = useState('');
 
-  state = {
-    data: {
-      "A": [
-        {
-          "name": "Anh Tuan Nguyen",
-          "age": 28
-        },
-        {
-          "name": "An Nhien",
-          "age": 2
-        },
-      ],
-      "Z": [
-        {
-          "name": "Thanh Tu Pham",
-          "age": 32
-        },
-        {
-          "name": "Tien Thanh",
-          "age": 24
-        },
-      ]
-    }
-  }
-
-    renderRow = (item, sectionId, index) => {
-      return (
-        <TouchableHightLight
-          style={{
-            height: rowHeight,
-            justifyContent: 'center',
-            alignItems: 'center'}}
-        >
-          <Text>{item.name}</Text>
-        </TouchableHightLight>
-      );
-    }
-
-    // Important: You must return a Promise
-    onSearch = (searchText) => {
-        return new Promise((resolve, reject) => {
-            console.log(searchText);
-            console.log('Add your search function here.');
-            resolve();
-        });
-    }
-    
-    // Important: You must return a Promise
-    beforeFocus = () => {
-        return new Promise((resolve, reject) => {
-            console.log('beforeFocus');
-            resolve();
-        });
-    }
-
-    // Important: You must return a Promise
-    onFocus = (text) => {
-        return new Promise((resolve, reject) => {
-            console.log('onFocus', text);
-            resolve();
-        });
-    }
-
-    // Important: You must return a Promise
-    afterFocus = () => {
-        return new Promise((resolve, reject) => {
-            console.log('afterFocus');
-            resolve();
-        });
-    }
-
-  render() {
-    // inside your render function
-    return (
-      <View style={{ flex: 1}}>
-        <Search
-          ref="search_box"
-          onSearch={this.onSearch}
-          /**
-          * There many props that can customizable
-          * Please scroll down to Props section
-          */
-        />
-
-        <AtoZListView
-          data={this.state.data}
-          renderRow={this.renderRow}
-          rowHeight={rowHeight}
-          sectionHeaderHeight={40}
-        />
-      </View>
-    );
-  }
+  return (
+    <View style={{ flex: 1 }}>
+      <Search value={query} onChangeText={setQuery} />
+      <FlatList
+        data={cities.filter((city) => city.toLowerCase().includes(query.toLowerCase()))}
+        keyboardShouldPersistTaps="handled"
+        renderItem={({ item }) => <Text style={{ padding: 16 }}>{item}</Text>}
+        keyExtractor={(city) => city}
+      />
+    </View>
+  );
 }
 ```
 
-## Props
+### Search when typing stops
 
-```
-    /**
-     * onFocus
-     * return a Promise
-     * beforeFocus, onFocus, afterFocus
-     */
-    beforeFocus: PropTypes.func,
-    onFocus: PropTypes.func,
-    afterFocus: PropTypes.func,
-
-    /**
-     * onSearch
-     * return a Promise
-     * NOTE: As of RN V0.48.3 the blurOnSubmit property must be set to {true} for this to trigger
-     */
-    beforeSearch: PropTypes.func,
-    onSearch: PropTypes.func,
-    afterSearch: PropTypes.func,
-
-    /**
-     * onChangeText
-     * return a Promise
-     */
-    onChangeText: PropTypes.func,
-
-    /**
-     * onCancel
-     * return a Promise
-     */
-    beforeCancel: PropTypes.func,
-    onCancel: PropTypes.func,
-    afterCancel: PropTypes.func,
-
-    /**
-     * async await
-     * return a Promise
-     * beforeDelete, onDelete, afterDelete
-     */
-    beforeDelete: PropTypes.func,
-    onDelete: PropTypes.func,
-    afterDelete: PropTypes.func,
-
-    /**
-     * styles
-     */
-    backgroundColor: PropTypes.string,
-    placeholderTextColor: PropTypes.string,
-    titleCancelColor: PropTypes.string,
-    tintColorSearch: PropTypes.string,
-    tintColorDelete: PropTypes.string,
-    cancelButtonWidth: PropTypes.number,
-    cancelButtonStyle: PropTypes.PropTypes.oneOfType([
-        PropTypes.number,
-        PropTypes.object
-    ]),
-    cancelButtonTextStyle: PropTypes.PropTypes.oneOfType([
-        PropTypes.number,
-        PropTypes.object
-    ]),
-    onLayout: PropTypes.func,
-    inputStyle: PropTypes.oneOfType([
-        PropTypes.number,
-        PropTypes.object
-    ]),
-
-    /**
-     * text input
-     */
-    defaultValue: PropTypes.string,
-    placeholder: PropTypes.string,
-    cancelTitle: PropTypes.oneOfType([
-        PropTypes.string,
-        PropTypes.object
-    ]),
-    iconDelete: PropTypes.object,
-    iconSearch: PropTypes.object,
-    returnKeyType: PropTypes.string,
-    keyboardType: PropTypes.string,
-    keyboardAppearance: PropTypes.string,
-    autoCapitalize: PropTypes.string,
-    inputHeight: PropTypes.number,
-    inputBorderRadius: PropTypes.number,
-    contentWidth: PropTypes.number,
-    middleWidth: PropTypes.number,
-    editable: PropTypes.bool,
-    blurOnSubmit: PropTypes.bool,
-    keyboardShouldPersist: PropTypes.bool,
-    useClearButton: PropTypes.bool,
-
-    /**
-     * Positioning
-     */
-    positionRightDelete: PropTypes.number,
-    searchIconCollapsedMargin: PropTypes.number,
-    searchIconExpandedMargin: PropTypes.number,
-    placeholderCollapsedMargin: PropTypes.number,
-    placeholderExpandedMargin: PropTypes.number,
+```tsx
+<Search searchDelay={350} onSearch={async (text) => setResults(await api.search(text))} />
 ```
 
-## Prop Defaults
-```
-    searchIconCollapsedMargin: 25,
-    searchIconExpandedMargin: 10,
-    placeholderCollapsedMargin: 15,
-    placeholderExpandedMargin: 20,
-    shadowVisible: false
+### Left aligned, without Cancel or animation
+
+```tsx
+<Search placeholderAlign="left" showCancelButton={false} animated={false} />
 ```
 
-## LICENSE
+### In a row
 
-The MIT License
+```tsx
+<View style={{ flexDirection: 'row' }}>
+  <Avatar />
+  <Search containerStyle={{ flex: 1 }} />
+</View>
+```
 
-Copyright (c) 2017 Agiletech. https://github.com/agiletechvn
+### Control it through a ref
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+```tsx
+const box = useRef<Search>(null);
 
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
+await box.current?.focus('shoes');
+await box.current?.search();
+```
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
+## API
+
+| Group | Props |
+| --- | --- |
+| Text | `value` `defaultValue` `placeholder` `cancelTitle` `autoFocus` `editable` `textInputProps` |
+| Behavior | `searchDelay` `showCancelButton` `useClearButton` `collapseOnBlur` `keyboardShouldPersist` `placeholderAlign` `animated` `animationDuration` `direction` |
+| Callback | `onChangeText` `onSearch` `onFocus` `onBlur` `onDelete` `onCancel` (with `before*` / `after*`) |
+| Style | `containerStyle` `inputStyle` `inputHeight` `backgroundColor` `iconSearch` `iconDelete` … |
+| Testing | `testID` `inputTestID` `cancelButtonTestID` `clearButtonTestID` |
+
+Full reference: [props](https://anhtuank7c.github.io/react-native-search-box/reference/props/), [methods](https://anhtuank7c.github.io/react-native-search-box/reference/methods/).
+
+## Upgrading from 0.0.20
+
+Props, defaults and ref methods are kept. A few behaviors changed, see [Migration](https://anhtuank7c.github.io/react-native-search-box/guides/migration/) and the [changelog](https://github.com/anhtuank7c/react-native-search-box/blob/master/CHANGELOG.md).
+
+## Help
+
+[Troubleshooting](https://anhtuank7c.github.io/react-native-search-box/guides/troubleshooting/) · [Contributing](https://github.com/anhtuank7c/react-native-search-box/blob/master/CONTRIBUTING.md) · [Security](https://github.com/anhtuank7c/react-native-search-box/blob/master/SECURITY.md)
+
+## License
+
+[MIT](https://github.com/anhtuank7c/react-native-search-box/blob/master/LICENSE)

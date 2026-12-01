@@ -1,8 +1,14 @@
-# OSX
-#
-.DS_Store
-
-# node.js
-#
 node_modules/
-package-lock.json
+.expo/
+/lib/
+dist/
+*.log
+*.tgz
+.DS_Store
+.vscode/
+.idea/
+expo-env.d.ts
+example/ios/
+example/android/
+website/.astro/
+website/public/playground/

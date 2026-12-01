@@ -1,25 +1,84 @@
 {
   "name": "react-native-search-box",
-  "version": "0.0.20",
-  "description": "A simple search box with animation, inspired from ios search bar. Lightweight, fast, flexible, customizable. Support both iOS/Android devices",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "version": "1.0.0",
+  "description": "An animated, iOS-style search bar for React Native. No dependencies, no native code. iOS, Android and web, written in TypeScript.",
+  "homepage": "https://anhtuank7c.github.io/react-native-search-box/",
+  "bugs": {
+    "url": "https://github.com/anhtuank7c/react-native-search-box/issues"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/ctlabvn/react-native-search-box.git"
+    "url": "git+https://github.com/anhtuank7c/react-native-search-box.git"
   },
-  "author": "Anh Tuan Nguyen <anhtuank7c@hotmail.com> (https://github.com/anhtuank7c)",
-  "license": "MIT",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "lib",
+    "src",
+    "!src/__tests__",
+    "img",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "workspaces": [
+    "example"
+  ],
+  "scripts": {
+    "build": "npm run clean && tsc -p tsconfig.build.json",
+    "clean": "node -e \"require('fs').rmSync('lib',{recursive:true,force:true})\"",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p example",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm test",
+    "prepack": "npm run build",
+    "example": "npm start -w example",
+    "example:web": "npm run export:web -w example"
+  },
   "keywords": [
     "react-native",
+    "expo",
+    "search",
+    "search-bar",
+    "search-box",
+    "searchbar",
     "ios",
     "android",
-    "anhtuank7c",
-    "ctlabvn"
+    "web",
+    "anhtuank7c"
   ],
-  "dependencies": {
-    "prop-types": "^15.5.10"
+  "author": "Anh Tuan Nguyen <anhtuank7c@hotmail.com> (https://github.com/anhtuank7c)",
+  "license": "MIT",
+  "peerDependencies": {
+    "react": ">=16.8.0",
+    "react-native": ">=0.60.0"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^22.0.0",
+    "@types/react": "~19.3.3",
+    "@types/react-dom": "^19.0.0",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.8",
+    "jsdom": "^31.0.1",
+    "prettier": "^3.10.1",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-web": "~0.21.4",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2",
+    "typescript-eslint": "^8.74.0",
+    "eslint-plugin-react-hooks": "^7.0.0"
+  },
+  "overrides": {
+    "@expo/fingerprint": {
+      "minimatch": "^11.0.1"
+    }
   }
 }
