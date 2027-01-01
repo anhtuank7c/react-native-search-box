@@ -1,0 +1,30 @@
+version: 2
+updates:
+  # Root package (library + example workspace)
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
+    # Bundle all patch-level bumps into a single PR so they can be
+    # reviewed (and auto-merged) together. Minor/major updates still
+    # get their own PRs and are left for manual review.
+    groups:
+      npm-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "patch"
+
+  # Documentation website
+  - package-ecosystem: "npm"
+    directory: "/website"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
+    groups:
+      npm-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "patch"
