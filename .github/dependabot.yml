@@ -1,10 +1,10 @@
 version: 2
 updates:
   # Root package (library + example workspace)
-  - package-ecosystem: "npm"
-    directory: "/"
+  - package-ecosystem: 'npm'
+    directory: '/'
     schedule:
-      interval: "weekly"
+      interval: 'weekly'
     open-pull-requests-limit: 10
     # Bundle all patch-level bumps into a single PR so they can be
     # reviewed (and auto-merged) together. Minor/major updates still
@@ -12,19 +12,19 @@ updates:
     groups:
       npm-patch:
         patterns:
-          - "*"
+          - '*'
         update-types:
-          - "patch"
+          - 'patch'
 
   # Documentation website
-  - package-ecosystem: "npm"
-    directory: "/website"
+  - package-ecosystem: 'npm'
+    directory: '/website'
     schedule:
-      interval: "weekly"
+      interval: 'weekly'
     open-pull-requests-limit: 10
     groups:
       npm-patch:
         patterns:
-          - "*"
+          - '*'
         update-types:
-          - "patch"
+          - 'patch'
